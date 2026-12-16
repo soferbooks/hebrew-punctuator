@@ -8,8 +8,9 @@ import re
 from typing import NamedTuple
 
 TAG = r"<[^>]*>"
-# (a word: everything up to a space that is not inside a tag)
-TOKEN = re.compile(rf"(?:{TAG}|[^\s<])+")
+# (a word: everything up to a space that is not inside a tag; a line's or paragraph's end parts words as a space does)
+BREAK = r"<(?:br|/?p|/?div)\b[^>]*>"
+TOKEN = re.compile(rf"{BREAK}|(?:(?!{BREAK}){TAG}|[^\s<]|<(?![^>]*>))+")
 NOT_LETTERS = re.compile("[֑-׉‎‏]")
 STOPS = ",.:;?!׃"
 QUOTE = "\"״“”„«»"
@@ -44,6 +45,8 @@ def words(text: str) -> list[Word]:
     """Each word of a passage; a dash alone and the like left out."""
     out = []
     for m in TOKEN.finditer(text):
+        if re.match(BREAK, m[0]):
+            continue
         word = bare(m[0])
         if re.search("[א-ת0-9A-Za-z]", word):
             out.append(Word(m.start(), m.end(), word, bool(re.search(rf"[{STOPS}][){QUOTE}]*$", re.sub(TAG, "", m[0])))))

@@ -1,5 +1,5 @@
 """The punctuator: BEREL 3.0 (Dicta's model of rabbinic Hebrew, Apache 2.0) as Joshua2/talmud-punctuator-D-sefaria-quotes
-taught it the Gemara's punctuation (MIT), taught further on about 800 sefarim (train.py), each with its own style."""
+taught it the Gemara's punctuation (MIT), taught further on about 900 sefarim and articles (train.py), each with its own style."""
 import hashlib
 import json
 from pathlib import Path
@@ -12,9 +12,9 @@ from transformers import AutoTokenizer, BertConfig, BertModel
 
 D = Path(__file__).resolve().parent
 MODEL = D / "model"                   # (downloaded the first time: fetch)
-WEIGHTS = MODEL / "punctuator.safetensors"
-RELEASE = "https://github.com/soferbooks/hebrew-punctuator/releases/download/v1.0/"
-FILES = {"punctuator.safetensors": "52bc02eb5bd8264dc0902fec492e77d89adbcb45d3f6698b94c421599e08ee46", "config.json": "7beedcbed84e15a82f8b7baa3d9a2790489ef69c4cadf67bdde0d3acf7317c2a", "tokenizer.json": "5db459259c6061f2dffb3663d6046bea5145411585453b6ea384e0d748ac8be3", "tokenizer_config.json": "ae83fa6ca0333117ff12606020af925d648667ef70d92ff7f27d781ba0ca4544"}
+WEIGHTS = MODEL / "punctuator-1.1.safetensors"
+RELEASE = "https://github.com/soferbooks/hebrew-punctuator/releases/download/v1.1/"
+FILES = {"punctuator-1.1.safetensors": "9904116460242732cc1775635f1b9f972cd4355a5006668a28c46e9861953048", "config.json": "7beedcbed84e15a82f8b7baa3d9a2790489ef69c4cadf67bdde0d3acf7317c2a", "tokenizer.json": "5db459259c6061f2dffb3663d6046bea5145411585453b6ea384e0d748ac8be3", "tokenizer_config.json": "ae83fa6ca0333117ff12606020af925d648667ef70d92ff7f27d781ba0ca4544"}
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 LAB = ["!", ",", ".", ":", ";", "?", "O"]
 O = 6

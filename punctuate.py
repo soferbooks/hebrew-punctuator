@@ -28,6 +28,7 @@ import style as S  # noqa: E402
 #            comma colon ; ? ! quotes dash weight
 STYLES = {"old": [0, 1, 0, 0, 0, 0, 0, .35], "sefer": [1, 1, 0, 0, 0, 0, 0, .5], "sefer?": [1, 1, 0, 1, 0, 0, 0, .5],
           "modern": [1, 1, 1, 1, 1, 1, 1, .6]}
+QUOTE = .65             # (how sure it must be of a quotation mark)
 SIGN = {"!": "!", ",": ",", ".": ".", ":": ":", ";": ";", "?": "?", "O": ""}
 
 
@@ -51,7 +52,7 @@ def punctuate(passages: list[str], style: list, end: str = "", doubt: float = 0.
             if not last and not word.marked and float(chance[best]) < doubt:
                 second = int(chance.topk(2).indices[1])
                 unsure[i] = f"{mark or 'none'} {float(chance[best]):.2f} / {SIGN[model.LAB[second]] or 'none'} {float(chance[second]):.2f}"
-            signs.append(M.Sign((end or mark) if last else mark, bool(style[5]) and opens > .5, bool(style[5]) and closes > .5,
+            signs.append(M.Sign((end or mark) if last else mark, bool(style[5]) and opens > QUOTE, bool(style[5]) and closes > QUOTE,
                                 bool(style[6]) and dash > .5))
         signs, lost = M.paired(signs)
         for i in lost:
