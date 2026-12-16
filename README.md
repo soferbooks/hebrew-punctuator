@@ -80,7 +80,7 @@ graphics card with 8 GB.
 - [Talmud Punctuator D-Q](https://huggingface.co/Joshua2/talmud-punctuator-D-sefaria-quotes) by **Joshua2**: BEREL taught
   the punctuation of the Gemara. MIT. Our model starts from it.
 - The sefarim it was then taught on, about 800, in the public domain or under CC0, CC BY or CC BY-SA: listed with their
-  editions in [SOURCES.csv](SOURCES.csv). They come mostly from Sefaria, Dicta, Hebrew Wikisource and Project Ben-Yehuda, and
+  editions in [SOURCES.csv](SOURCES.csv). They come from Sefaria, Dicta, Hebrew Wikisource and more, and
   from [our own texts](https://github.com/soferbooks/sofer-texts). The texts themselves are not in this project.
 
 What we changed in the model: taught it other kinds of sefarim, a sefer's style, and dashes.
