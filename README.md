@@ -90,5 +90,5 @@ What we changed in the model: taught it other kinds of sefarim, a sefer's style,
 
 ## Licence
 
-GPL-3.0 or later ([LICENSE](LICENSE)); the parts from BEREL under [Apache 2.0](LICENSE-BEREL-Apache-2.0.txt). Made by
+GPL-3.0 or later ([LICENSE](LICENSE)): free to use and change, and what is made from it must stay as free. The parts from BEREL under [Apache 2.0](LICENSE-BEREL-Apache-2.0.txt). Made by
 [Sofer Books](https://soferbooks.com).
